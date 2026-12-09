@@ -1,26 +1,30 @@
 #include <stdio.h>
+#include <wchar.h>
+#include <wctype.h>
 #include <locale.h>
+
 int main()
 {
     setlocale(LC_ALL, "German");
 
     wprintf(L"Liebst du mich wirklich?\n");
 
-    char Eingabe;
+    wchar_t Eingabe[16];
+    wscanf(L"%15ls", Eingabe);
 
-    wscanf(L"%c", &Eingabe);
-
-
-
-    if(Eingabe == "Ja" )
+    // Alles in Kleinbuchstaben umwandeln
+    for (int i = 0; Eingabe[i] != L'\0'; i++)
     {
-
-        wprintf(L"Ich liebe dich viel mehr, über alles sogar");
+        Eingabe[i] = towlower(Eingabe[i]);
     }
-        else
+
+    if (wcscmp(Eingabe, L"j") == 0 || wcscmp(Eingabe, L"ja") == 0)
     {
-        
-        wprintf(L"Tja dachte ich mir ich liebe dich mehr.");
+        wprintf(L"Ich liebe dich viel mehr, über alles sogar\n");
+    }
+    else
+    {
+        wprintf(L"Tja dachte ich mir ich liebe dich mehr.\n");
     }
 
     return 0;
